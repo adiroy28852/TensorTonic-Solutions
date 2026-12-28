@@ -6,11 +6,9 @@ def sample_var_std(x: list) -> dict:
     """
     # Write code here
 
-    mean_ = np.mean(x)
-    sum = 0
-    for ind, val in enumerate(x):
-        sum = sum + (val - mean_)**2
+    arr = np.asarray(x, dtype = float)
 
-    sum = sum*(1/(len(x)-1))
+    var = np.var(arr, ddof = 1)
+    std = np.sqrt(var)
     
-    return {"variance" : float(sum), "standard_deviation" : float(np.sqrt(sum))}
+    return {"variance" : var, "standard_deviation" : std}
